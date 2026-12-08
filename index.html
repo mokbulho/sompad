@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>Sompad</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">মূল অংশে যান</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Sompad"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Sompad</a>
+      <nav aria-label="প্রধান মেনু" data-en-label="Main navigation">
+        <a href="#dashboard" data-en="Dashboard demo">ড্যাশবোর্ড ডেমো</a>
+        <a href="#explorer" data-en="Flat explorer">ফ্ল্যাট এক্সপ্লোরার</a>
+        <a href="#roles" data-en="Who it’s for">কাদের জন্য</a>
+        <a href="#features" data-en="Features">সুবিধাসমূহ</a>
+        <a href="#how" data-en="How it works">কীভাবে কাজ করে</a>
+        <a href="#faq" data-en="FAQ">প্রশ্নোত্তর</a>
+      </nav>
+      <div class="header-actions">
+        <button id="language" class="language" type="button" lang="en" aria-label="Show this page in English">EN</button>
+        <a class="sign-in" href="https://sompad.softbd.xyz/login" data-en="Sign in">সাইন ইন</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span><span data-en="Property management for Bangladesh">বাংলাদেশের জন্য সম্পত্তি ব্যবস্থাপনা</span></p>
+          <h1 id="hero-title"><span data-en="Track rent.">ভাড়ার হিসাব রাখুন।</span> <span data-en="Send bills.">বিল পাঠান।</span> <em data-en="See what’s due.">বকেয়া দেখুন।</em></h1>
+          <p class="intro" data-en="Manage rent, utilities, and receipts across your buildings. Give tenants and committees access to the information they need.">এক জায়গায় সব ভবনের ভাড়া, ইউটিলিটি বিল ও রসিদ সামলান। ভাড়াটিয়া ও কমিটিকে তাঁদের প্রয়োজনীয় তথ্য দেখার সুযোগ দিন।</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://sompad.softbd.xyz/register"><span data-en="Register as an owner">মালিক হিসেবে নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#dashboard"><span data-en="Explore the demo">ডেমো দেখুন</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note" data-en="Owners can register with a Bangladeshi mobile number.">বাংলাদেশি মোবাইল নম্বর দিয়ে মালিকেরা নিবন্ধন করতে পারেন।</p>
+        </div>
+
+        <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
+          <div class="dashboard-heading">
+            <div>
+              <p class="demo-label"><span aria-hidden="true"></span><span data-en="Sample owner dashboard">মালিকের ড্যাশবোর্ডের নমুনা</span></p>
+              <h2 id="dashboard-title" data-en="Rose Garden · Dhanmondi">রোজ গার্ডেন · ধানমন্ডি</h2>
+            </div>
+            <span class="period" data-en="This month">এই মাস</span>
+          </div>
+          <dl class="metrics">
+            <div><dt data-en="Billed">মোট বিল</dt><dd id="billed"></dd></div>
+            <div><dt data-en="Collected">আদায় হয়েছে</dt><dd id="collected"></dd></div>
+            <div><dt data-en="Outstanding">বকেয়া</dt><dd id="outstanding"></dd></div>
+          </dl>
+          <div class="collection">
+            <div class="collection-label"><label for="progress" data-en="Rent collected">ভাড়া আদায়ের অগ্রগতি</label><strong id="percent"></strong></div>
+            <progress id="progress" value="66" max="100"></progress>
+          </div>
+          <div class="flat-table">
+            <table>
+              <thead><tr><th scope="col" data-en="Flat">ফ্ল্যাট</th><th scope="col" data-en="Rent">ভাড়া</th><th scope="col" data-en="Balance due">বাকি</th><th scope="col" data-en="Status">অবস্থা</th></tr></thead>
+              <tbody id="flats"></tbody>
+            </table>
+          </div>
+          <div class="dashboard-footer">
+            <p data-en="Try a payment with sample data.">নমুনা তথ্য দিয়ে পেমেন্ট রেকর্ড করে দেখুন।</p>
+            <button id="reset" class="text-button" type="button" data-en="Reset demo">ডেমো রিসেট করুন</button>
+          </div>
+          <p id="announcement" class="sr-only" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="explorer" class="explorer wrap" aria-labelledby="explorer-title">
+      <div class="section-heading">
+        <h2 id="explorer-title" data-en="Explore a building, flat by flat">ভবনের প্রতিটি ফ্ল্যাট ঘুরে দেখুন</h2>
+        <p data-en="Choose a flat to see its layout, monthly charges, and tenant invitation steps.">ফ্ল্যাট বেছে নিয়ে তার নকশা, মাসিক খরচ ও ভাড়াটিয়ার যোগদানের ধাপ দেখুন।</p>
+      </div>
+      <div class="explorer-grid">
+        <div class="building">
+          <div class="building-heading">
+            <p class="demo-label" data-en="Sample building">নমুনা ভবন</p>
+            <h3 data-en="Sompad Heights · Banani">সম্পদ হাইটস · বনানী</h3>
+          </div>
+          <div class="filters" id="flat-filters" role="group" aria-labelledby="filter-label">
+            <span id="filter-label" data-en="Filter by status">অবস্থা অনুযায়ী দেখুন</span>
+            <div class="filter-options">
+              <button type="button" data-filter="all" aria-pressed="true" data-en="All flats">সব ফ্ল্যাট</button>
+              <button type="button" data-filter="paid" aria-pressed="false" data-en="Paid">পরিশোধিত</button>
+              <button type="button" data-filter="partial" aria-pressed="false" data-en="Partially paid">আংশিক পরিশোধিত</button>
+              <button type="button" data-filter="overdue" aria-pressed="false" data-en="Overdue">বকেয়া</button>
+              <button type="button" data-filter="vacant" aria-pressed="false" data-en="Vacant">খালি</button>
+            </div>
+          </div>
+          <div id="building-flats"></div>
+          <a class="flat-jump" href="#flat-details" data-en="Go to selected flat details">নির্বাচিত ফ্ল্যাটের তথ্য দেখুন</a>
+        </div>
+        <div id="flat-details" class="flat-details" aria-labelledby="selected-flat">
+          <div class="flat-details-header">
+            <div>
+              <p id="selected-floor" class="detail-floor"></p>
+              <div class="flat-title"><h3 id="selected-flat"></h3><span id="selected-status" class="status"></span></div>
+            </div>
+            <div class="flat-monthly"><span data-en="Sample monthly total">নমুনা মাসিক মোট</span><strong id="selected-total"></strong></div>
+          </div>
+          <ul class="flat-facts" id="flat-facts"></ul>
+          <div id="flat-views" class="flat-views" role="group" aria-label="ফ্ল্যাটের তথ্য" data-en-label="Flat details">
+            <button type="button" data-view="plan" aria-pressed="true" aria-controls="view-plan" data-en="Floor plan">ফ্লোর প্ল্যান</button>
+            <button type="button" data-view="rent" aria-pressed="false" aria-controls="view-rent" data-en="Rent &amp; meters">ভাড়া ও মিটার</button>
+            <button type="button" data-view="invite" aria-pressed="false" aria-controls="view-invite" data-en="Tenant invitation">ভাড়াটিয়ার আমন্ত্রণ</button>
+          </div>
+          <div id="view-plan" class="flat-view">
+            <p data-en="Illustrative layout">ফ্ল্যাটের নমুনা নকশা</p>
+            <ul class="floor-plan" id="floor-plan"></ul>
+          </div>
+          <div id="view-rent" class="flat-view" hidden>
+            <dl class="charge-list" id="charge-list"></dl>
+            <div class="meter-control">
+              <label for="meter-units" data-en="Sample electricity usage">নমুনা বিদ্যুৎ ব্যবহার</label><output id="meter-reading" for="meter-units"></output>
+              <input type="range" id="meter-units" min="0" max="350" step="1">
+            </div>
+          </div>
+          <div id="view-invite" class="flat-view invite-view" hidden>
+            <ol>
+              <li data-en="The owner sends an invitation to the tenant’s mobile number.">মালিক ভাড়াটিয়ার মোবাইল নম্বরে আমন্ত্রণ পাঠান।</li>
+              <li data-en="The tenant signs in, enters the SMS code, and requests access.">ভাড়াটিয়া সাইন ইন করে SMS কোড দিয়ে যোগদানের অনুরোধ পাঠান।</li>
+              <li data-en="The owner approves the request.">মালিক অনুরোধটি অনুমোদন করেন।</li>
+            </ol>
+            <a class="button secondary" href="https://sompad.softbd.xyz/login" data-en="Sign in with an invitation">আমন্ত্রণ পেলে সাইন ইন করুন</a>
+          </div>
+          <p class="sr-only" id="flat-announcement" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="roles wrap" aria-labelledby="roles-title">
+      <h2 id="roles-title" data-en="Find your way into Sompad">আপনার ভূমিকা অনুযায়ী শুরু করুন</h2>
+      <div class="role-grid">
+        <article class="role-card owner">
+          <span class="role-icon" aria-hidden="true">⌂</span>
+          <h3 data-en="Property owners">সম্পত্তির মালিক</h3>
+          <p data-en="Set up buildings and flats, send monthly bills, and track payments and receipts.">ভবন ও ফ্ল্যাট যোগ করুন, মাসিক বিল পাঠান এবং পেমেন্ট ও রসিদের হিসাব রাখুন।</p>
+          <a href="https://sompad.softbd.xyz/register"><span data-en="Register as an owner">মালিক হিসেবে নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="role-card tenant">
+          <span class="role-icon" aria-hidden="true">✉</span>
+          <h3 data-en="Tenants">ভাড়াটিয়া</h3>
+          <p data-en="Have an SMS invitation from your owner? Sign in to enter the code and request access to your flat.">মালিকের কাছ থেকে SMS আমন্ত্রণ পেয়েছেন? সাইন ইন করে কোড দিন এবং ফ্ল্যাটে যোগ দেওয়ার অনুরোধ পাঠান।</p>
+          <a href="https://sompad.softbd.xyz/login"><span data-en="Join with an invitation">আমন্ত্রণ দিয়ে যোগ দিন</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="role-card organization">
+          <span class="role-icon" aria-hidden="true">▦</span>
+          <h3 data-en="Apartment associations">অ্যাপার্টমেন্ট সমিতি</h3>
+          <p data-en="Manage shared spaces, track common charges, and assign roles to committee members.">কমন এরিয়া পরিচালনা করুন, যৌথ খরচের হিসাব রাখুন এবং কমিটির সদস্যদের ভূমিকা দিন।</p>
+          <a href="https://sompad.softbd.xyz/organizations/new"><span data-en="Register an association">সমিতি নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="role-card organization">
+          <span class="role-icon" aria-hidden="true">▤</span>
+          <h3 data-en="Condominiums">কনডোমিনিয়াম</h3>
+          <p data-en="Keep unit records together and coordinate shared facilities and maintenance across the property.">ইউনিটের তথ্য এক জায়গায় রাখুন এবং যৌথ সুবিধা ও রক্ষণাবেক্ষণের কাজ সমন্বয় করুন।</p>
+          <a href="https://sompad.softbd.xyz/organizations/new"><span data-en="Register a condominium">কনডোমিনিয়াম নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="role-card organization">
+          <span class="role-icon" aria-hidden="true">▥</span>
+          <h3 data-en="Management companies">ম্যানেজমেন্ট কোম্পানি</h3>
+          <p data-en="Oversee multiple properties and coordinate building operations with your team.">একাধিক সম্পত্তি তদারকি করুন এবং দলের সঙ্গে ভবন পরিচালনার কাজ সমন্বয় করুন।</p>
+          <a href="https://sompad.softbd.xyz/organizations/new"><span data-en="Register a management company">ম্যানেজমেন্ট কোম্পানি নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="role-card provider">
+          <span class="role-icon" aria-hidden="true">⚙</span>
+          <h3 data-en="Service providers">সেবা প্রদানকারী</h3>
+          <p data-en="Accept maintenance jobs, send quotes, and track completed work and ratings.">রক্ষণাবেক্ষণের কাজ গ্রহণ করুন, কোটেশন পাঠান এবং সম্পন্ন কাজ ও রেটিং দেখুন।</p>
+          <a href="https://sompad.softbd.xyz/organizations/new"><span data-en="Start provider registration">সেবা প্রদানকারীর নিবন্ধন শুরু করুন</span><span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="features-title" data-en="Tools for day-to-day property management">সম্পত্তি পরিচালনার দৈনন্দিন কাজ</h2></div>
+        <div class="feature-grid">
+          <article><h3 data-en="Automatic billing">স্বয়ংক্রিয় বিল</h3><p data-en="Generate monthly rent and service bills. Rate changes apply to future invoices.">মাসিক ভাড়া ও সার্ভিস চার্জের বিল তৈরি করুন। নতুন দর পরের বিলগুলোতে প্রযোজ্য হয়।</p></article>
+          <article><h3 data-en="Meter readings">মিটার রিডিং</h3><p data-en="Add electricity, water, or gas readings to calculate utility charges.">বিদ্যুৎ, পানি বা গ্যাসের রিডিং দিয়ে ইউটিলিটি বিল হিসাব করুন।</p></article>
+          <article><h3 data-en="Payments and receipts">পেমেন্ট ও রসিদ</h3><p data-en="Record full or partial payments, see the balance, and keep receipts.">পুরো বা আংশিক পেমেন্ট নথিভুক্ত করুন, বকেয়া দেখুন এবং রসিদ রাখুন।</p></article>
+          <article><h3 data-en="Tenant onboarding">ভাড়াটিয়া যুক্ত করা</h3><p data-en="Invite tenants by SMS, approve access requests, and collect onboarding forms.">SMS-এ ভাড়াটিয়াকে আমন্ত্রণ দিন, অনুরোধ অনুমোদন করুন এবং প্রয়োজনীয় ফর্ম সংগ্রহ করুন।</p></article>
+          <article><h3 data-en="Common-area bookings">কমন এরিয়া বুকিং</h3><p data-en="Approve bookings for halls and shared spaces and check for scheduling conflicts.">হল ও কমন এরিয়ার বুকিং অনুমোদন করুন এবং সময়সূচির সংঘাত দেখুন।</p></article>
+          <article><h3 data-en="Maintenance requests">রক্ষণাবেক্ষণের অনুরোধ</h3><p data-en="Track repair requests, quotes, and work from service providers.">মেরামতের অনুরোধ, কোটেশন ও সেবা প্রদানকারীর কাজের অগ্রগতি দেখুন।</p></article>
+          <article><h3 data-en="Holding tax">হোল্ডিং ট্যাক্স</h3><p data-en="Keep holding-tax records by property and financial year.">সম্পত্তি ও অর্থবছর অনুযায়ী হোল্ডিং ট্যাক্সের হিসাব রাখুন।</p></article>
+          <article><h3 data-en="Role-based access">ভূমিকা অনুযায়ী তথ্যের অনুমতি</h3><p data-en="Give owners, tenants, and committees access to the information their role needs.">মালিক, ভাড়াটিয়া ও কমিটিকে তাঁদের ভূমিকার জন্য প্রয়োজনীয় তথ্য দেখার অনুমতি দিন।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how wrap" aria-labelledby="how-title">
+      <div class="section-heading">
+        <h2 id="how-title" data-en="How it works">কীভাবে কাজ করে</h2>
+        <p data-en="From setting up your property to sending the first bill.">সম্পত্তি যোগ করা থেকে প্রথম বিল পাঠানো পর্যন্ত।</p>
+      </div>
+      <ol class="steps" role="list">
+        <li><span class="step-number" aria-hidden="true" data-en="1">১</span><h3 data-en="Add your property">সম্পত্তি যোগ করুন</h3><p data-en="Choose a property type, then add its floors and flats.">সম্পত্তির ধরন বেছে নিয়ে তার তলা ও ফ্ল্যাট যোগ করুন।</p></li>
+        <li><span class="step-number" aria-hidden="true" data-en="2">২</span><h3 data-en="Invite your tenants">ভাড়াটিয়াদের আমন্ত্রণ জানান</h3><p data-en="Send an SMS invitation and approve each tenant’s request to join.">SMS-এ আমন্ত্রণ পাঠান এবং ভাড়াটিয়াদের যোগদানের অনুরোধ অনুমোদন করুন।</p></li>
+        <li><span class="step-number" aria-hidden="true" data-en="3">৩</span><h3 data-en="Bill and track payments">বিল পাঠান ও পেমেন্টের হিসাব রাখুন</h3><p data-en="Send monthly bills, record full or partial payments, and keep receipts.">মাসিক বিল পাঠান, পুরো বা আংশিক পেমেন্ট নথিভুক্ত করুন এবং রসিদ রাখুন।</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+      <div class="section-heading"><h2 id="faq-title" data-en="Frequently asked questions">সাধারণ প্রশ্নোত্তর</h2></div>
+      <div class="faq-list">
+        <details><summary data-en="Who can register as an owner?">মালিক হিসেবে কে নিবন্ধন করতে পারেন?</summary><p data-en="Property owners can register with a Bangladeshi mobile number.">বাংলাদেশি মোবাইল নম্বর দিয়ে সম্পত্তির মালিকেরা নিবন্ধন করতে পারেন।</p></details>
+        <details><summary data-en="How do tenants join?">ভাড়াটিয়ারা কীভাবে যোগ দেবেন?</summary><p data-en="Ask your owner for an SMS invitation. Sign in, enter the code, and send a request for your owner to approve.">মালিকের কাছে SMS আমন্ত্রণ চান। সাইন ইন করে কোড দিন এবং মালিকের অনুমোদনের জন্য অনুরোধ পাঠান।</p></details>
+        <details><summary data-en="How does an organization get started?">একটি প্রতিষ্ঠান কীভাবে শুরু করবে?</summary><p data-en="Sign in and register your organization with its documents. After Sompad verifies the organization, you can invite members and assign roles.">সাইন ইন করে কাগজপত্রসহ প্রতিষ্ঠান নিবন্ধন করুন। Sompad যাচাই করার পর সদস্যদের আমন্ত্রণ জানাতে ও ভূমিকা দিতে পারবেন।</p></details>
+        <details><summary data-en="Can one account have more than one role?">একটি অ্যাকাউন্টে কি একাধিক ভূমিকা রাখা যায়?</summary><p data-en="Yes. When more than one role is assigned to your account, you can switch roles without signing out.">হ্যাঁ। আপনার অ্যাকাউন্টে একাধিক ভূমিকা থাকলে সাইন আউট না করেই ভূমিকা বদলাতে পারবেন।</p></details>
+        <details><summary data-en="Can committees see rent or tenants’ personal information?">কমিটি কি ভাড়া বা ভাড়াটিয়ার ব্যক্তিগত তথ্য দেখতে পারে?</summary><p data-en="No. Association committees can see flat numbers, floor area, and ownership. They cannot see rent amounts or tenants’ personal information.">না। সমিতির কমিটি ফ্ল্যাট নম্বর, আয়তন ও মালিকানার তথ্য দেখতে পারে। তারা ভাড়ার অঙ্ক বা ভাড়াটিয়ার ব্যক্তিগত তথ্য দেখতে পারে না।</p></details>
+      </div>
+    </section>
+
+    <section id="signup" class="signup wrap" aria-labelledby="signup-title">
+      <div class="signup-panel">
+        <div><h2 id="signup-title" data-en="Get started with Sompad">Sompad-এ শুরু করুন</h2><p data-en="Choose the link that matches your role.">আপনার ভূমিকা অনুযায়ী লিংক বেছে নিন।</p></div>
+        <div class="signup-links">
+          <a class="button signup-primary" href="https://sompad.softbd.xyz/register"><span data-en="Register as an owner">মালিক হিসেবে নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+          <a class="button signup-secondary" href="https://sompad.softbd.xyz/login"><span data-en="Join with an invitation">আমন্ত্রণ দিয়ে যোগ দিন</span><span aria-hidden="true">↗</span></a>
+          <a class="button signup-secondary" href="https://sompad.softbd.xyz/organizations/new"><span data-en="Register an organization">প্রতিষ্ঠান নিবন্ধন করুন</span><span aria-hidden="true">↗</span></a>
+          <div class="signup-signin"><span data-en="Already have an account?">ইতিমধ্যে অ্যাকাউন্ট আছে?</span> <a href="https://sompad.softbd.xyz/login" data-en="Sign in">সাইন ইন</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><strong>Sompad</strong><span data-en="Local landing page preview">ল্যান্ডিং পেজের স্থানীয় প্রিভিউ</span></div></footer>
+</body>
+</html>
